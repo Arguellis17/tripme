@@ -23,6 +23,20 @@ Sin `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` la app usa `localStorage` (mo
 Con esas variables en `.env.local` usa el diario compartido de Supabase; el detalle
 de credenciales, SMTP y plantillas está en `supabase/README.md`.
 
+## Deploy web (GitHub Pages)
+
+- Repo: https://github.com/Arguellis17/tripme
+- Sitio: https://arguellis17.github.io/tripme/
+
+Cada push a `main` dispara `.github/workflows/deploy.yml`: instala dependencias,
+buildea con las variables de Supabase (la publishable key es pública, va en el
+bundle igual) y publica `dist/` en Pages. El build usa `base: './'`, así que
+funciona igual bajo el subpath `/tripme/` y dentro del WebView de Capacitor.
+
+En Supabase, Auth → URL Configuration tiene como Site URL
+`https://arguellis17.github.io/tripme/` y en Redirect URLs figuran esa URL
+(`.../tripme/**`) y `http://localhost:5180` para desarrollo.
+
 ## APK Android
 
 Requisitos:
