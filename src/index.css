@@ -1,0 +1,383 @@
+@import "tailwindcss";
+
+/*
+ * TripMe design tokens — inspired by the "Tripairy" travel diary case study:
+ * warm cream canvas, deep cocoa ink, a single vivid amber accent and Poppins.
+ */
+@theme {
+  --color-cream: #f7f1e6;
+  --color-cream-deep: #efe5d4;
+  --color-paper: #fffcf6;
+
+  --color-ink: #4a2c12;
+  --color-ink-soft: #7a5b3e;
+
+  --color-cocoa: #8f4a08;
+  --color-cocoa-deep: #6e3804;
+
+  --color-amber: #fb9600;
+  --color-amber-deep: #e07e00;
+  --color-amber-soft: #ffe9c7;
+
+  --color-sand: #e9dcc7;
+  --color-sand-deep: #d9c6a8;
+  --color-gold: #f6c468;
+
+  /* Legacy aliases kept so older utility names still resolve */
+  --color-terracotta: #fb9600;
+  --color-terracotta-dark: #e07e00;
+  --color-stamp-done: #8f4a08;
+
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --radius-card: 1.75rem;
+  --shadow-soft:
+    0 24px 48px -28px rgb(143 74 8 / 0.4), 0 2px 8px -3px rgb(143 74 8 / 0.12);
+  --shadow-lift:
+    0 32px 60px -30px rgb(143 74 8 / 0.45), 0 4px 12px -4px rgb(143 74 8 / 0.14);
+
+  --animate-float: float 8s ease-in-out infinite;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-block-size: 100dvh;
+    background-color: var(--color-cream);
+    background-image:
+      radial-gradient(60rem 40rem at 85% -10%, rgb(251 150 0 / 0.16), transparent 60%),
+      radial-gradient(50rem 34rem at -10% 0%, rgb(143 74 8 / 0.1), transparent 55%),
+      radial-gradient(rgb(143 74 8 / 0.05) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 22px 22px;
+    background-attachment: fixed;
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--color-amber-soft);
+    color: var(--color-cocoa-deep);
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--color-amber);
+    outline-offset: 2px;
+  }
+
+  input,
+  textarea,
+  select {
+    font: inherit;
+    font-size: max(1rem, 1em);
+  }
+
+  input:user-invalid,
+  textarea:user-invalid,
+  select:user-invalid {
+    border-color: #b91c1c;
+    box-shadow: 0 0 0 3px rgb(185 28 28 / 0.12);
+  }
+}
+
+/* Small tracked label used for kickers and metadata */
+.label-caps {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+/* Warm gradient ribbon used on cards, dialogs and tickets */
+.warm-ribbon {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-amber) 0%,
+    var(--color-gold) 35%,
+    var(--color-amber-soft) 55%,
+    var(--color-gold) 78%,
+    var(--color-amber) 100%
+  );
+}
+
+/* Native top-layer <dialog> styling & animation (with data-closing fallback) */
+dialog.trip-dialog {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  max-inline-size: min(94dvw, 42rem);
+  max-block-size: 92dvh;
+  inline-size: 100%;
+  overflow: visible;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.trip-dialog {
+    transform: translateY(12px) scale(0.97);
+  }
+}
+
+dialog.trip-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.trip-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(74 44 18 / 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.trip-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.trip-dialog[open]:where(:not([data-closing])) {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.trip-dialog[open]:where(:not([data-closing])) {
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    dialog.trip-dialog[open]:where(:not([data-closing])) {
+      transform: translateY(16px) scale(0.96);
+    }
+  }
+}
+
+dialog.trip-dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgb(74 44 18 / 0.5);
+  backdrop-filter: blur(6px);
+}
+
+@starting-style {
+  dialog.trip-dialog[open]:where(:not([data-closing]))::backdrop {
+    background-color: rgb(74 44 18 / 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.trip-dialog,
+  dialog.trip-dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(1.5deg);
+  }
+}
+
+/* Seal badge that lands on a completed trip */
+@keyframes seal-pop {
+  0% {
+    opacity: 0;
+    transform: rotate(-20deg) scale(1.6);
+  }
+  70% {
+    opacity: 1;
+    transform: rotate(-9deg) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-10deg) scale(1);
+  }
+}
+
+.seal-badge {
+  transform: rotate(-10deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .seal-badge-animate {
+    animation: seal-pop 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
+/* Boarding pass: the ticket unfolds with a soft bounce on open */
+@keyframes ticket-unfold {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.9);
+  }
+  62% {
+    opacity: 1;
+    transform: translateY(-7px) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Boarding pass: a subtle shimmer sweeps across the cocoa header */
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-14deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-14deg);
+  }
+}
+
+/* Boarding pass: the plane drifts gently over the DEU ➔ MUNDO route */
+@keyframes route-plane {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(7px, -3px) rotate(-5deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ticket-unfold {
+    animation: ticket-unfold 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .shimmer-sweep {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer-sweep::after {
+    content: "";
+    position: absolute;
+    inset: -20% -40%;
+    background: linear-gradient(
+      100deg,
+      transparent 38%,
+      rgb(255 255 255 / 0.22) 50%,
+      transparent 62%
+    );
+    transform: translateX(-140%) skewX(-14deg);
+    animation: shimmer-sweep 1.5s ease-out 0.4s 1 both;
+    pointer-events: none;
+  }
+
+  .route-plane {
+    animation: route-plane 3.4s ease-in-out infinite;
+  }
+}
+
+/* Boarding pass: the cut glows and sweeps left → right along the perforation */
+@keyframes cut-sweep {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+/* Boarding pass: the stub detaches, tilts and fades away */
+@keyframes stub-tear {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(24px) rotate(4deg);
+  }
+}
+
+/* Boarding pass: the letter unfolds from the tear line */
+@keyframes message-reveal {
+  0% {
+    opacity: 0;
+    max-height: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    max-height: 60dvh;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Boarding pass: the CTA footer settles in after the letter */
+@keyframes footer-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-reveal {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cut-line {
+    transform-origin: left center;
+    animation: cut-sweep 0.35s ease-in-out both;
+  }
+
+  .stub-tearing {
+    animation: stub-tear 0.36s ease-in forwards;
+  }
+
+  .message-reveal {
+    animation: message-reveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  }
+
+  .footer-reveal {
+    animation: footer-reveal 0.4s ease-out 0.18s both;
+  }
+}

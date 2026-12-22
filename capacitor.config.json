@@ -1,0 +1,9 @@
+{
+  "appId": "com.tripme.diario",
+  "appName": "TripMe",
+  "webDir": "dist",
+  "backgroundColor": "#F7F1E6",
+  "android": {
+    "backgroundColor": "#F7F1E6"
+  }
+}
