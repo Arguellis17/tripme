@@ -65,7 +65,7 @@ El comando buildea la web, sincroniza Capacitor y compila el release. La salida 
 ## Instalar en el celular
 
 1. Descargar el APK en el teléfono:
-   `https://pascsermnwieoxfzauqa.supabase.co/storage/v1/object/public/trip-photos/releases/TripMe-v1.0.1.apk`
+   `https://pascsermnwieoxfzauqa.supabase.co/storage/v1/object/public/trip-photos/releases/TripMe-v1.0.2.apk`
 2. Permitir instalar apps de origen desconocido cuando Android lo pida.
 3. Abrir TripMe, escribir el email y pegar el código de acceso de 8 dígitos que
    llega al correo.
