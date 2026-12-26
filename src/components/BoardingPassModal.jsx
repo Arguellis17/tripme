@@ -329,7 +329,7 @@ export default function BoardingPassModal({ isOpen, onBoard }) {
       </h2>
 
       <article
-        className={`${isOpen ? 'ticket-unfold' : ''} relative max-h-[92dvh] overflow-x-hidden overflow-y-auto overscroll-contain rounded-card border border-sand/80 bg-paper shadow-lift sm:max-h-[86dvh]`}
+        className={`${isOpen ? 'ticket-unfold' : ''} relative w-full max-h-[92dvh] min-w-0 overflow-x-hidden overflow-y-auto overscroll-contain rounded-card border border-sand/80 bg-paper shadow-lift sm:max-h-[86dvh]`}
       >
         {/* Warm top ribbon */}
         <div className="warm-ribbon h-1.5 w-full" aria-hidden="true" />
@@ -338,22 +338,22 @@ export default function BoardingPassModal({ isOpen, onBoard }) {
         <header
           className={`${isOpen ? 'shimmer-sweep' : ''} relative overflow-hidden bg-gradient-to-br from-cocoa to-cocoa-deep px-5 py-4 text-paper sm:px-7 sm:py-6`}
         >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-3">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-amber text-cocoa-deep shadow-sm">
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber text-cocoa-deep shadow-sm">
                 <Plane className="h-5 w-5" aria-hidden="true" />
               </span>
-              <div>
-                <p className="label-caps text-[10px] text-paper/70">
+              <div className="min-w-0">
+                <p className="label-caps text-[9px] leading-snug text-paper/70 sm:text-[10px]">
                   TripMe Airways · Pase de abordar
                 </p>
-                <p className="text-xs font-semibold text-gold">
+                <p className="text-[11px] leading-snug font-semibold text-gold sm:text-xs">
                   VUELO TM-BDAY · PRIORIDAD HERMANA
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-2">
               <span className="label-caps hidden items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[10px] text-paper sm:inline-flex">
                 <Sparkles className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
                 Regalo de cumpleaños
@@ -370,30 +370,32 @@ export default function BoardingPassModal({ isOpen, onBoard }) {
           </div>
 
           {/* Route line */}
-          <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-white/10 px-4 py-3 sm:mt-5">
-            <div>
+          <div className="mt-4 flex items-center justify-between gap-2 rounded-2xl bg-white/10 px-3 py-3 sm:mt-5 sm:gap-3 sm:px-4">
+            <div className="min-w-0 shrink-0">
               <p className="label-caps text-[10px] text-paper/60">Origen</p>
               <p className="text-2xl font-bold tracking-tight sm:text-3xl">DEU</p>
-              <p className="text-xs text-paper/80">Alemania</p>
+              <p className="text-[11px] leading-snug text-paper/80 sm:text-xs">Alemania</p>
             </div>
 
-            <div className="flex flex-1 flex-col items-center px-2" aria-hidden="true">
-              <div className="flex w-full items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-amber" />
-                <span className="h-px flex-1 border-t-2 border-dashed border-paper/35" />
-                <Plane className={`h-5 w-5 text-gold ${isOpen ? 'route-plane' : ''}`} />
-                <span className="h-px flex-1 border-t-2 border-dashed border-paper/35" />
-                <span className="h-2 w-2 rounded-full bg-gold" />
+            <div className="flex min-w-0 flex-1 flex-col items-center px-1 sm:px-2" aria-hidden="true">
+              <div className="flex w-full min-w-0 items-center gap-2">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-amber" />
+                <span className="h-px min-w-0 flex-1 border-t-2 border-dashed border-paper/35" />
+                <Plane className={`h-5 w-5 shrink-0 text-gold ${isOpen ? 'route-plane' : ''}`} />
+                <span className="h-px min-w-0 flex-1 border-t-2 border-dashed border-paper/35" />
+                <span className="h-2 w-2 shrink-0 rounded-full bg-gold" />
               </div>
               <span className="label-caps mt-1 hidden text-[9px] text-paper/60 sm:block">
                 Sin escalas · mil recuerdos
               </span>
             </div>
 
-            <div className="text-right">
+            <div className="min-w-0 text-right">
               <p className="label-caps text-[10px] text-paper/60">Destino</p>
               <p className="text-2xl font-bold tracking-tight sm:text-3xl">MUNDO</p>
-              <p className="text-xs text-paper/80">Europa &amp; Colombia</p>
+              <p className="text-[11px] leading-snug text-paper/80 sm:text-xs">
+                Europa &amp; Colombia
+              </p>
             </div>
           </div>
 

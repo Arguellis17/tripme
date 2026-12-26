@@ -286,7 +286,7 @@ export default function TripBoard({
 
                   {/* Title */}
                   <h3
-                    className={`mt-3.5 text-xl leading-snug font-bold text-ink ${
+                    className={`mt-3.5 text-xl leading-snug font-bold text-ink break-words ${
                       isCompleted && !hasPhoto ? 'pr-24' : ''
                     }`}
                   >
@@ -302,7 +302,7 @@ export default function TripBoard({
                   )}
 
                   {/* Notes */}
-                  <p className="mt-3 flex-1 rounded-2xl bg-cream-deep/50 p-3.5 text-sm leading-relaxed text-ink-soft">
+                  <p className="mt-3 flex-1 rounded-2xl bg-cream-deep/50 p-3.5 text-sm leading-relaxed text-ink-soft break-words">
                     {trip.notes}
                   </p>
 

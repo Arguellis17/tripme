@@ -4,6 +4,7 @@
   "webDir": "dist",
   "backgroundColor": "#F7F1E6",
   "android": {
-    "backgroundColor": "#F7F1E6"
+    "backgroundColor": "#F7F1E6",
+    "zoomEnabled": false
   }
 }

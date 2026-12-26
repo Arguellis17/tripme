@@ -181,7 +181,7 @@ export default function TripRoulette({
       className="grid items-start gap-6 lg:grid-cols-12 lg:gap-8"
     >
       {/* Wheel column */}
-      <div className="rounded-card border border-sand/80 bg-paper p-5 shadow-soft sm:p-7 lg:col-span-7">
+      <div className="min-w-0 rounded-card border border-sand/80 bg-paper p-5 shadow-soft sm:p-7 lg:col-span-7">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="label-caps text-cocoa">Destino al azar</p>
@@ -227,7 +227,7 @@ export default function TripRoulette({
         ) : (
           <div className="mt-6 flex flex-col items-center">
             {/* SVG Wheel Stage */}
-            <div className="relative flex w-full max-w-[360px] items-center justify-center sm:max-w-[400px]">
+            <div className="relative mx-auto flex w-full max-w-[320px] items-center justify-center sm:max-w-[360px] lg:max-w-[400px]">
               {/* Top Pointer Pin */}
               <div
                 className="pointer-events-none absolute -top-2.5 left-1/2 z-20 -translate-x-1/2"
@@ -251,7 +251,7 @@ export default function TripRoulette({
 
               <svg
                 viewBox="0 0 360 360"
-                className="block aspect-square w-full select-none drop-shadow-lg"
+                className="block aspect-square h-auto w-full select-none drop-shadow-lg"
                 role="img"
                 aria-label={`Ruleta TripMe con ${count} destinos pendientes`}
               >
@@ -379,7 +379,7 @@ export default function TripRoulette({
       </div>
 
       {/* Winner Postcard Column */}
-      <div className="lg:col-span-5">
+      <div className="min-w-0 lg:col-span-5">
         <div
           aria-live="polite"
           className="relative overflow-hidden rounded-card border border-sand/80 bg-paper shadow-soft"
@@ -404,7 +404,7 @@ export default function TripRoulette({
                 </div>
               </div>
 
-              <h3 className="mt-4 text-2xl leading-snug font-bold text-ink">
+              <h3 className="mt-4 text-2xl leading-snug font-bold text-ink break-words">
                 {activeWinner.title}
               </h3>
 
@@ -425,7 +425,7 @@ export default function TripRoulette({
                 <p className="label-caps text-[10px] text-ink-soft">
                   Notas e ideas para el viaje
                 </p>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink">
+                <p className="mt-1.5 text-sm leading-relaxed text-ink break-words">
                   {activeWinner.notes || '¡Maletas listas para improvisar la ruta!'}
                 </p>
               </div>

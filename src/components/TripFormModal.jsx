@@ -380,16 +380,16 @@ export default function TripFormModal({ isOpen, editingTrip, onClose, onSave }) 
       <div className="relative overflow-hidden rounded-card border border-sand/80 bg-paper shadow-lift">
         <div className="warm-ribbon h-1.5 w-full" aria-hidden="true" />
 
-        <div className="flex items-center justify-between border-b border-sand/70 bg-cream/60 px-5 py-4 sm:px-6">
-          <div className="flex items-center gap-3">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-amber-soft text-cocoa">
+        <div className="flex items-center justify-between gap-3 border-b border-sand/70 bg-cream/60 px-5 py-4 sm:px-6">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-soft text-cocoa">
               <Compass className="h-5 w-5" aria-hidden="true" />
             </span>
-            <div>
+            <div className="min-w-0">
               <p className="label-caps text-[10px] text-cocoa">
                 {editingTrip ? 'Editar postal' : 'Nueva postal'}
               </p>
-              <h1 id={titleId} className="text-lg font-bold text-ink sm:text-xl">
+              <h1 id={titleId} className="text-lg font-bold text-ink break-words sm:text-xl">
                 {editingTrip ? 'Editar destino del viaje' : 'Nuevo destino para el diario'}
               </h1>
             </div>
@@ -399,7 +399,7 @@ export default function TripFormModal({ isOpen, editingTrip, onClose, onSave }) 
             type="button"
             onClick={handleRequestClose}
             aria-label="Cerrar formulario"
-            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-ink-soft transition-colors hover:bg-amber-soft hover:text-cocoa"
+            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink-soft transition-colors hover:bg-amber-soft hover:text-cocoa"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>

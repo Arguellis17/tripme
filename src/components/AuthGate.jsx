@@ -55,7 +55,7 @@ export default function AuthGate() {
   }
 
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-cream px-4 py-10">
+    <div className="flex min-h-dvh items-center justify-center bg-cream px-4 pt-[max(2.5rem,env(safe-area-inset-top))] pb-[max(2.5rem,env(safe-area-inset-bottom))]">
       <div className="w-full max-w-md overflow-hidden rounded-card border border-sand/80 bg-paper shadow-lift">
         <div className="warm-ribbon h-1.5 w-full" aria-hidden="true" />
 

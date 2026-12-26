@@ -364,17 +364,20 @@ export default function App() {
   return (
     <div className="flex min-h-dvh flex-col">
       {/* Sticky warm top bar */}
-      <header className="sticky top-0 z-30 border-b border-sand/70 bg-cream/85 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <a href="#top" className="flex items-center gap-3 rounded-2xl text-ink no-underline">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber text-paper shadow-soft">
-              <BalloonMark className="h-6 w-6" />
+      <header className="sticky top-0 z-30 border-b border-sand/70 bg-cream/85 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-3 sm:px-6">
+          <a
+            href="#top"
+            className="flex min-w-0 items-center gap-2 rounded-2xl text-ink no-underline max-[359px]:gap-1.5 sm:gap-3"
+          >
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-amber text-paper shadow-soft max-[359px]:h-9 max-[359px]:w-9 sm:h-11 sm:w-11">
+              <BalloonMark className="h-5 w-5 max-[359px]:h-4 max-[359px]:w-4 sm:h-6 sm:w-6" />
             </span>
-            <div>
-              <span className="block text-xl leading-none font-bold tracking-tight text-cocoa-deep">
+            <div className="min-w-0">
+              <span className="block text-lg leading-none font-bold tracking-tight text-cocoa-deep max-[359px]:text-base sm:text-xl">
                 TripMe
               </span>
-              <span className="label-caps mt-1 block text-[10px] text-ink-soft">
+              <span className="brand-kicker mt-1 block whitespace-nowrap text-ink-soft">
                 Diario de viajes
               </span>
             </div>
@@ -408,14 +411,14 @@ export default function App() {
             </button>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 max-[359px]:gap-1 sm:gap-2">
             <button
               type="button"
               onClick={handleToggleSound}
               aria-pressed={soundMuted}
               aria-label={soundMuted ? 'Activar los sonidos' : 'Silenciar los sonidos'}
               title={soundMuted ? 'Activar sonidos' : 'Silenciar sonidos'}
-              className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-sand/80 bg-paper/80 text-cocoa transition-colors hover:bg-amber-soft hover:text-cocoa-deep"
+              className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-sand/80 bg-paper/80 text-cocoa transition-colors hover:bg-amber-soft hover:text-cocoa-deep max-[359px]:h-9 max-[359px]:w-9 sm:h-9 sm:w-9"
             >
               {soundMuted ? (
                 <VolumeX className="h-4 w-4" aria-hidden="true" />
@@ -430,9 +433,9 @@ export default function App() {
             <button
               type="button"
               onClick={handleOpenNewTrip}
-              className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full bg-cocoa px-4 py-2 text-sm font-semibold text-paper shadow-soft transition-colors hover:bg-cocoa-deep"
+              className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1 rounded-full bg-cocoa px-3 py-2 text-xs font-semibold text-paper shadow-soft transition-colors hover:bg-cocoa-deep max-[359px]:px-2.5 sm:min-h-11 sm:gap-1.5 sm:px-4 sm:text-sm"
             >
-              <Plus className="h-4 w-4" aria-hidden="true" />
+              <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="hidden sm:inline">Nuevo destino</span>
               <span className="sm:hidden">Nuevo</span>
             </button>
@@ -442,7 +445,7 @@ export default function App() {
                 onClick={handleSignOut}
                 aria-label={`Cerrar sesión (${session?.user?.email ?? 'cuenta actual'})`}
                 title={`Cerrar sesión · ${session?.user?.email ?? 'cuenta actual'}`}
-                className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-sand/80 bg-paper/80 text-cocoa transition-colors hover:bg-amber-soft hover:text-cocoa-deep"
+                className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-sand/80 bg-paper/80 text-cocoa transition-colors hover:bg-amber-soft hover:text-cocoa-deep max-[359px]:h-9 max-[359px]:w-9 sm:h-9 sm:w-9"
               >
                 <LogOut className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -454,7 +457,7 @@ export default function App() {
       {/* Main Content */}
       <main
         id="top"
-        className="mx-auto w-full max-w-6xl flex-1 space-y-10 px-4 pt-5 pb-28 sm:space-y-12 sm:px-6 sm:py-8 sm:pb-12"
+        className="mx-auto w-full max-w-6xl flex-1 space-y-10 px-4 pt-5 pb-24 sm:space-y-12 sm:px-6 sm:py-8 sm:pb-12"
       >
         {/* Hero */}
         <section className="relative overflow-hidden rounded-card border border-sand/70 bg-gradient-to-br from-amber-soft via-cream to-paper shadow-soft">
@@ -579,38 +582,41 @@ export default function App() {
         <p className="px-4 text-sm font-semibold tracking-tight text-cocoa">TripMe</p>
       </footer>
 
-      {/* Floating bottom nav (mobile) */}
-      <nav aria-label="Navegación rápida" className="fixed inset-x-3 bottom-3 z-40 sm:hidden">
-        <div className="mx-auto flex max-w-md items-center justify-around gap-1 rounded-full bg-cocoa px-2 py-2 shadow-lift">
+      {/* Docked bottom nav (mobile) */}
+      <nav
+        aria-label="Navegación rápida"
+        className="fixed bottom-0 left-0 right-0 z-40 w-full border-t border-white/10 bg-cocoa/95 pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] shadow-[0_-14px_34px_-18px_rgba(74,44,18,0.65)] backdrop-blur-xl sm:hidden"
+      >
+        <div className="mx-auto flex w-full max-w-md items-stretch justify-around gap-1 px-2 py-1.5">
           <a
             href="#ruleta"
-            className="flex flex-1 flex-col items-center gap-0.5 rounded-full px-2 py-1.5 text-[10px] font-medium text-paper/80 transition-colors hover:text-paper"
+            className="flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1.5 text-[10px] font-medium text-paper/80 transition-colors hover:text-paper active:bg-white/10"
           >
             <Compass className="h-5 w-5" aria-hidden="true" />
-            Ruleta
+            <span className="max-w-full truncate">Ruleta</span>
           </a>
           <a
             href="#tablero"
-            className="flex flex-1 flex-col items-center gap-0.5 rounded-full px-2 py-1.5 text-[10px] font-medium text-paper/80 transition-colors hover:text-paper"
+            className="flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1.5 text-[10px] font-medium text-paper/80 transition-colors hover:text-paper active:bg-white/10"
           >
             <Luggage className="h-5 w-5" aria-hidden="true" />
-            Destinos
+            <span className="max-w-full truncate">Destinos</span>
           </a>
           <button
             type="button"
             onClick={() => setShowBoardingPass(true)}
-            className="flex flex-1 cursor-pointer flex-col items-center gap-0.5 rounded-full px-2 py-1.5 text-[10px] font-medium text-paper/80 transition-colors hover:text-paper"
+            className="flex min-h-12 min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1.5 text-[10px] font-medium text-paper/80 transition-colors hover:text-paper active:bg-white/10"
           >
             <Ticket className="h-5 w-5" aria-hidden="true" />
-            Pase
+            <span className="max-w-full truncate">Pase</span>
           </button>
           <button
             type="button"
             onClick={handleOpenNewTrip}
-            className="flex flex-1 cursor-pointer flex-col items-center gap-0.5 rounded-full bg-amber px-2 py-1.5 text-[10px] font-semibold text-cocoa-deep"
+            className="flex min-h-12 min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-2xl bg-amber px-1 py-1.5 text-[10px] font-semibold text-cocoa-deep active:bg-amber-deep active:text-paper"
           >
             <Plus className="h-5 w-5" aria-hidden="true" />
-            Nuevo
+            <span className="max-w-full truncate">Nuevo</span>
           </button>
         </div>
       </nav>
