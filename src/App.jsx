@@ -26,6 +26,7 @@ import {
   getTrips,
   hasSeenBoardingPass,
   markBoardingPassSeen,
+  subscribeToTrips,
   toggleTripStatus,
   updateTrip,
 } from './services/tripsService'
@@ -144,6 +145,21 @@ function HeroIllustration() {
   )
 }
 
+function applyRealtimeInsert(trips, incoming) {
+  if (!incoming?.id || trips.some((trip) => trip.id === incoming.id)) return trips
+  return [incoming, ...trips]
+}
+
+function applyRealtimeUpdate(trips, incoming) {
+  if (!incoming?.id) return trips
+  if (!trips.some((trip) => trip.id === incoming.id)) {
+    return [incoming, ...trips].sort((a, b) =>
+      String(b.createdAt ?? '').localeCompare(String(a.createdAt ?? ''))
+    )
+  }
+  return trips.map((trip) => (trip.id === incoming.id ? incoming : trip))
+}
+
 export default function App() {
   const [trips, setTrips] = useState([])
   const [isLoading, setIsLoading] = useState(true)
@@ -204,33 +220,70 @@ export default function App() {
     }
   }, [])
 
-  // Load the diary whenever the signed-in user changes (skipped while logged out).
+  // Load and keep the diary synced in real time whenever the user changes
+  // (skipped while logged out).
   const userId = session?.user?.id ?? null
+  const canSyncTrips = authReady && (!isAuthEnabled() || Boolean(userId))
 
   useEffect(() => {
-    if (!authReady) return undefined
-    if (isAuthEnabled() && !userId) return undefined
+    if (!canSyncTrips) return undefined
 
     let active = true
+    let refreshInFlight = false
+    let hasSubscribedOnce = false
 
-    getTrips()
-      .then((data) => {
+    const refreshTrips = async () => {
+      if (!active || refreshInFlight) return
+      refreshInFlight = true
+
+      try {
+        const data = await getTrips()
         if (!active) return
         setTrips(data)
         setDataError(false)
-        setIsLoading(false)
-      })
-      .catch((error) => {
+      } catch (error) {
         console.error('No pudimos cargar los viajes:', error)
         if (!active) return
         setDataError(true)
-        setIsLoading(false)
-      })
+      } finally {
+        refreshInFlight = false
+        if (active) setIsLoading(false)
+      }
+    }
+
+    refreshTrips()
+
+    const unsubscribe = subscribeToTrips({
+      onInsert: (trip) => setTrips((prev) => applyRealtimeInsert(prev, trip)),
+      onUpdate: (trip) => setTrips((prev) => applyRealtimeUpdate(prev, trip)),
+      onDelete: (id) => setTrips((prev) => prev.filter((trip) => trip.id !== id)),
+      onStatus: (status, error) => {
+        if (status === 'SUBSCRIBED') {
+          // Al reconectar, recuperamos lo que haya cambiado mientras tanto.
+          if (hasSubscribedOnce) refreshTrips()
+          hasSubscribedOnce = true
+        } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+          console.warn('Se interrumpió la sincronización en tiempo real:', error ?? status)
+        }
+      },
+    })
+
+    const handleAppResume = () => {
+      if (document.visibilityState === 'visible') refreshTrips()
+    }
+
+    document.addEventListener('visibilitychange', handleAppResume)
+    window.addEventListener('focus', handleAppResume)
+    window.addEventListener('online', refreshTrips)
 
     return () => {
       active = false
+      unsubscribe()
+      document.removeEventListener('visibilitychange', handleAppResume)
+      window.removeEventListener('focus', handleAppResume)
+      window.removeEventListener('online', refreshTrips)
     }
-  }, [authReady, userId])
+  }, [canSyncTrips, userId])
 
   const pendingTrips = useMemo(
     () => trips.filter((trip) => trip.status === TRIP_STATUSES.PENDING),
@@ -268,7 +321,7 @@ export default function App() {
           }
         } else {
           const created = await createTrip(payload)
-          setTrips((prev) => [created, ...prev])
+          setTrips((prev) => applyRealtimeInsert(prev, created))
         }
       } catch (error) {
         // El modal del formulario muestra el aviso y queda abierto para reintentar.

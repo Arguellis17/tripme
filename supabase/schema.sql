@@ -43,6 +43,29 @@ create index if not exists trips_diary_created_idx
   on public.trips (diary_id, created_at desc);
 
 -- ---------------------------------------------------------------------------
+-- Realtime: publica los cambios de `trips` (INSERT / UPDATE / DELETE) para
+-- que todos los dispositivos abiertos se actualicen sin recargar.
+-- ---------------------------------------------------------------------------
+
+do $$
+begin
+  if not exists (select 1 from pg_publication where pubname = 'supabase_realtime') then
+    create publication supabase_realtime;
+  end if;
+
+  if not exists (
+    select 1
+    from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'trips'
+  ) then
+    alter publication supabase_realtime add table public.trips;
+  end if;
+end
+$$;
+
+-- ---------------------------------------------------------------------------
 -- Membership helper (security definer avoids recursive RLS lookups)
 -- ---------------------------------------------------------------------------
 

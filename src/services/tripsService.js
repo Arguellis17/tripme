@@ -211,6 +211,48 @@ export async function getTrips() {
 }
 
 /**
+ * Suscribe a los cambios en tiempo real de la tabla `trips` con Supabase
+ * Realtime (`postgres_changes`). Devuelve una función de limpieza que quita
+ * el canal del cliente.
+ *
+ * En modo local no hay backend que escuchar: devuelve un no-op.
+ *
+ * @param {{
+ *   onInsert?: (trip: Object) => void,
+ *   onUpdate?: (trip: Object) => void,
+ *   onDelete?: (id: string) => void,
+ *   onStatus?: (status: string, error?: Error) => void,
+ * }} handlers
+ * @returns {() => void}
+ */
+export function subscribeToTrips({ onInsert, onUpdate, onDelete, onStatus } = {}) {
+  if (!isSupabaseConfigured || !supabase) return () => {}
+
+  const channel = supabase
+    .channel('trips-realtime')
+    .on(
+      'postgres_changes',
+      { event: '*', schema: 'public', table: 'trips' },
+      (payload) => {
+        if (payload.eventType === 'INSERT' && payload.new) {
+          onInsert?.(rowToTrip(payload.new))
+        } else if (payload.eventType === 'UPDATE' && payload.new) {
+          onUpdate?.(rowToTrip(payload.new))
+        } else if (payload.eventType === 'DELETE' && payload.old?.id) {
+          onDelete?.(payload.old.id)
+        }
+      }
+    )
+    .subscribe((status, error) => {
+      onStatus?.(status, error)
+    })
+
+  return () => {
+    void supabase.removeChannel(channel)
+  }
+}
+
+/**
  * Crea un nuevo plan de viaje en estado 'Pendiente'.
  * @param {{ title: string, location: string, notes: string, bestSeason?: string }} payload
  * @returns {Promise<Object>}

@@ -56,6 +56,19 @@ diaries            (slug: 'nuestro-diario')
   URL es incomprensible sin el ID exacto; la escritura exige sesión.
 - **Modo local**: si faltan las variables de entorno, `tripsService.js` sigue
   usando `localStorage`. Nada se rompe.
+- **Tiempo real**: `subscribeToTrips()` escucha `postgres_changes` en
+  `public.trips` (canal `trips-realtime`). Para que los eventos lleguen, la
+  tabla tiene que estar en la publicación `supabase_realtime`; el
+  `schema.sql` ya lo deja configurado. Si falta en un proyecto existente,
+  corré esto en el SQL Editor:
+
+  ```sql
+  alter publication supabase_realtime add table public.trips;
+  ```
+
+  RLS filtra los INSERT y UPDATE para que cada usuario reciba solo los viajes
+  de su diario. En `DELETE`, Postgres manda únicamente la primary key
+  (`old.id`) y la app solo quita el viaje si coincide con uno de su estado.
 
 ## Login desde el APK
 
