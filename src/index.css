@@ -374,7 +374,7 @@ dialog.trip-dialog[open]:where(:not([data-closing]))::backdrop {
   }
 
   .message-reveal {
-    animation: message-reveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    animation: message-reveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.08s backwards;
   }
 
   .footer-reveal {

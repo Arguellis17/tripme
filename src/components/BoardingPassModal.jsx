@@ -27,7 +27,7 @@ import {
  */
 const BIRTHDAY_MESSAGE = {
   title: 'Tu diario para nuestros próximos viajes juntos',
-  body: 'Aunque hoy la vida te tenga viviendo en Alemania, cada kilómetro es solo una excusa perfecta para armar la maleta y vernos en algún rincón del mapa. Aquí quedan guardadas nuestras ideas, antojos y destinos soñados para girar la ruleta y sellar recuerdos juntos.',
+  body: 'Cuando no encuentres tu lugar en el mundo, puedes posar tu mirada en mis ojos, en la de mamá, o en la de Tango. Porque quienes te amamos, proyectamos nuestro gran amor por ti cuando ves tu reflejo en nosotros. Que este sea nuestro lugar seguro, un recordatorio de lo bonito que es vivir la vida en familia juntos los cuatro.',
 }
 
 const CONFETTI_COLORS = ['#FB9600', '#8F4A08', '#F6C468', '#FFFCF6', '#FFE9C7']
@@ -329,7 +329,7 @@ export default function BoardingPassModal({ isOpen, onBoard }) {
       </h2>
 
       <article
-        className={`${isOpen ? 'ticket-unfold' : ''} relative max-h-[92dvh] overflow-x-hidden overflow-y-auto rounded-card border border-sand/80 bg-paper shadow-lift sm:max-h-[86dvh]`}
+        className={`${isOpen ? 'ticket-unfold' : ''} relative max-h-[92dvh] overflow-x-hidden overflow-y-auto overscroll-contain rounded-card border border-sand/80 bg-paper shadow-lift sm:max-h-[86dvh]`}
       >
         {/* Warm top ribbon */}
         <div className="warm-ribbon h-1.5 w-full" aria-hidden="true" />
@@ -433,7 +433,7 @@ export default function BoardingPassModal({ isOpen, onBoard }) {
           </div>
         ) : (
           <div className="message-reveal">
-            <div className="max-h-[45dvh] overflow-y-auto px-5 pt-5 pb-5 sm:px-7 sm:pt-6">
+            <div className="px-5 pt-5 pb-5 sm:px-7 sm:pt-6">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-soft px-3 py-1 text-xs font-semibold text-cocoa">
                 <Luggage className="h-3.5 w-3.5" aria-hidden="true" />
                 ¡Feliz Cumpleaños!
@@ -449,7 +449,7 @@ export default function BoardingPassModal({ isOpen, onBoard }) {
 
               <p className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-cocoa">
                 <Heart className="h-3.5 w-3.5 fill-amber text-amber" aria-hidden="true" />
-                Con cariño, desde TripMe.
+                Con Cariño, Juan.
               </p>
             </div>
           </div>
