@@ -15,12 +15,15 @@ pertenecen al mismo diario, así que lo que una escribe la otra lo ve.
    - Cuando tengas el dominio real, agregalo acá también.
 4. **Configurá un SMTP propio** (Authentication → Emails → Set up SMTP).
    Supabase no deja editar las plantillas de email con su SMTP por defecto.
-5. **Poné el código de acceso en los emails**: Dashboard →
-   Authentication → Emails. Editá `Magic link or OTP` y `Confirm sign up`
-   (las cuentas nuevas usan esta última la primera vez) y agregá
-   `{{ .Token }}` en el cuerpo, por ejemplo: “Tu código para TripMe es
-   {{ .Token }}”. La app entra con ese código, que es el camino que funciona
-   dentro del APK. Supabase manda 8 dígitos por defecto; la app acepta de 6 a 10.
+5. **Poné la plantilla del correo**: Dashboard → Authentication → Emails.
+   Editá `Magic link or OTP` y `Confirm sign up` (las cuentas nuevas usan
+   esta última la primera vez), pasá el cuerpo a modo `Source` y pegá el
+   HTML de `supabase/email-templates/access-code.html`. El asunto es
+   “Tu código para TripMe”. La plantilla usa `{{ .Token }}` (código de
+   acceso, el camino que funciona dentro del APK) y `{{ .ConfirmationURL }}`
+   (botón “Entrar a TripMe →” para la web). Está armada con tablas y CSS
+   inline para que Gmail no la rompa. Supabase manda 8 dígitos por defecto;
+   la app acepta de 6 a 10.
 6. **Copiá las credenciales**: Dashboard → Project Settings → API Keys.
    - `Project URL` → `VITE_SUPABASE_URL`
    - `Publishable key` (`sb_publishable_…`) → `VITE_SUPABASE_ANON_KEY`
